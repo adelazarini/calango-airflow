@@ -1,0 +1,2 @@
+$ ./scripts/simulate_peak.sh 6 60
+Disparadas 6 execuções simultâneas (pico_001114_1 .. pico_001114_6).

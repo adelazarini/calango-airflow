@@ -1,0 +1,26 @@
+[2026-12-05T03:04:05.535+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-05T03:04:05.544+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: calango_marketplace_etl.extract_products teste_000354 [queued]>
+[2026-12-05T03:04:05.548+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: calango_marketplace_etl.extract_products teste_000354 [queued]>
+[2026-12-05T03:04:05.548+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-05T03:04:05.553+0000] {taskinstance.py:2890} INFO - Executing <Task(_PythonDecoratedOperator): extract_products> on 2026-12-05 03:03:56+00:00
+[2026-12-05T03:04:05.555+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=44) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-12-05T03:04:05.556+0000] {standard_task_runner.py:72} INFO - Started process 45 to run task
+[2026-12-05T03:04:05.556+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'calango_marketplace_etl', 'extract_products', 'teste_000354', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/calango_marketplace_etl.py', '--cfg-path', '/tmp/tmp9nooixtw']
+[2026-12-05T03:04:05.557+0000] {standard_task_runner.py:105} INFO - Job 6: Subtask extract_products
+[2026-12-05T03:04:05.579+0000] {task_command.py:467} INFO - Running <TaskInstance: calango_marketplace_etl.extract_products teste_000354 [running]> on host 8f3b0b83d281
+[2026-12-05T03:04:05.611+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='calango_marketplace_etl' AIRFLOW_CTX_TASK_ID='extract_products' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T03:03:56+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='teste_000354'
+[2026-12-05T03:04:05.612+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-05T03:04:26.143+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-12-05T03:04:26.144+0000] {base.py:84} INFO - Retrieving connection 'dw_postgres'
+[2026-12-05T03:04:26.154+0000] {sql.py:511} INFO - Running statement: DELETE FROM bronze.raw_products WHERE run_id = %s, parameters: ('teste_000354',)
+[2026-12-05T03:04:26.156+0000] {sql.py:520} INFO - Rows affected: 0
+[2026-12-05T03:04:26.166+0000] {sql.py:639} INFO - Loaded 20 rows into bronze.raw_products so far
+[2026-12-05T03:04:26.167+0000] {sql.py:652} INFO - Done loading. Loaded a total of 20 rows into bronze.raw_products
+[2026-12-05T03:04:26.167+0000] {python.py:240} INFO - Done. Returned value was: {'resource': 'products', 'rows': 20, 'run_id': 'teste_000354'}
+[2026-12-05T03:04:26.187+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-05T03:04:26.188+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=calango_marketplace_etl, task_id=extract_products, run_id=teste_000354, execution_date=20261205T030356, start_date=20261205T030405, end_date=20261205T030426
+[2026-12-05T03:04:26.218+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-05T03:04:26.232+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-05T03:04:26.233+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

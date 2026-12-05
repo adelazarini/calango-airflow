@@ -1,0 +1,20 @@
+$ bash -c docker compose stop airflow-worker && docker compose rm -f airflow-worker && docker compose ps
+ Container calango-airflow-airflow-worker-3 Stopping 
+ Container calango-airflow-airflow-worker-2 Stopping 
+ Container calango-airflow-airflow-worker-1 Stopping 
+ Container calango-airflow-airflow-worker-3 Stopped 
+ Container calango-airflow-airflow-worker-1 Stopped 
+ Container calango-airflow-airflow-worker-2 Stopped 
+Going to remove calango-airflow-airflow-worker-2, calango-airflow-airflow-worker-3, calango-airflow-airflow-worker-1
+ Container calango-airflow-airflow-worker-1 Removing 
+ Container calango-airflow-airflow-worker-2 Removing 
+ Container calango-airflow-airflow-worker-3 Removing 
+ Container calango-airflow-airflow-worker-1 Removed 
+ Container calango-airflow-airflow-worker-3 Removed 
+ Container calango-airflow-airflow-worker-2 Removed 
+NAME                                  IMAGE                   COMMAND                  SERVICE             CREATED         STATUS                   PORTS
+calango-airflow-airflow-scheduler-1   apache/airflow:2.10.5   "/usr/bin/dumb-init …"   airflow-scheduler   4 minutes ago   Up 4 minutes             8080/tcp
+calango-airflow-airflow-webserver-1   apache/airflow:2.10.5   "/usr/bin/dumb-init …"   airflow-webserver   4 minutes ago   Up 4 minutes             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+calango-airflow-flower-1              apache/airflow:2.10.5   "/usr/bin/dumb-init …"   flower              4 minutes ago   Up 4 minutes             0.0.0.0:5555->5555/tcp, [::]:5555->5555/tcp
+calango-airflow-postgres-1            postgres:16             "docker-entrypoint.s…"   postgres            4 minutes ago   Up 4 minutes (healthy)   5432/tcp
+calango-airflow-redis-1               redis:7.2               "docker-entrypoint.s…"   redis               4 minutes ago   Up 4 minutes (healthy)   6379/tcp

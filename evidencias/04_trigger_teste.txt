@@ -1,0 +1,7 @@
+[2026-12-05T03:03:56.265+0000] {__init__.py:43} INFO - Loaded API auth backend: airflow.api.auth.backend.session
+     |                       |              |                       |                      |          |                  | last_scheduling_decis |                      |          |            |       
+conf | dag_id                | dag_run_id   | data_interval_start   | data_interval_end    | end_date | external_trigger | ion                   | logical_date         | run_type | start_date | state 
+=====+=======================+==============+=======================+======================+==========+==================+=======================+======================+==========+============+=======
+{}   | calango_marketplace_e | teste_000354 | 2026-12-04            | 2026-12-05           | None     | True             | None                  | 2026-12-05           | manual   | None       | queued
+     | tl                    |              | 03:00:00+00:00        | 03:00:00+00:00       |          |                  |                       | 03:03:56+00:00       |          |            |       
+                                                                                                                                                                                                        

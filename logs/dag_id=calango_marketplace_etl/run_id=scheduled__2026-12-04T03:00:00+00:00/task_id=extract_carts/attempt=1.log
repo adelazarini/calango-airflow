@@ -1,0 +1,25 @@
+[2026-12-05T03:03:44.060+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-05T03:03:44.068+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: calango_marketplace_etl.extract_carts scheduled__2026-12-04T03:00:00+00:00 [queued]>
+[2026-12-05T03:03:44.072+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: calango_marketplace_etl.extract_carts scheduled__2026-12-04T03:00:00+00:00 [queued]>
+[2026-12-05T03:03:44.072+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-05T03:03:44.079+0000] {taskinstance.py:2890} INFO - Executing <Task(_PythonDecoratedOperator): extract_carts> on 2026-12-04 03:00:00+00:00
+[2026-12-05T03:03:44.082+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=41) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-12-05T03:03:44.083+0000] {standard_task_runner.py:72} INFO - Started process 42 to run task
+[2026-12-05T03:03:44.083+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'calango_marketplace_etl', 'extract_carts', 'scheduled__2026-12-04T03:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/calango_marketplace_etl.py', '--cfg-path', '/tmp/tmpsnhyz0s6']
+[2026-12-05T03:03:44.084+0000] {standard_task_runner.py:105} INFO - Job 4: Subtask extract_carts
+[2026-12-05T03:03:44.110+0000] {task_command.py:467} INFO - Running <TaskInstance: calango_marketplace_etl.extract_carts scheduled__2026-12-04T03:00:00+00:00 [running]> on host 0ee1278b6753
+[2026-12-05T03:03:44.149+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='calango_marketplace_etl' AIRFLOW_CTX_TASK_ID='extract_carts' AIRFLOW_CTX_EXECUTION_DATE='2026-12-04T03:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-04T03:00:00+00:00'
+[2026-12-05T03:03:44.150+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-05T03:04:05.207+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-12-05T03:04:05.209+0000] {base.py:84} INFO - Retrieving connection 'dw_postgres'
+[2026-12-05T03:04:05.216+0000] {sql.py:511} INFO - Running statement: DELETE FROM bronze.raw_carts WHERE run_id = %s, parameters: ('scheduled__2026-12-04T03:00:00+00:00',)
+[2026-12-05T03:04:05.218+0000] {sql.py:520} INFO - Rows affected: 0
+[2026-12-05T03:04:05.228+0000] {sql.py:639} INFO - Loaded 7 rows into bronze.raw_carts so far
+[2026-12-05T03:04:05.229+0000] {sql.py:652} INFO - Done loading. Loaded a total of 7 rows into bronze.raw_carts
+[2026-12-05T03:04:05.229+0000] {python.py:240} INFO - Done. Returned value was: {'resource': 'carts', 'rows': 7, 'run_id': 'scheduled__2026-12-04T03:00:00+00:00'}
+[2026-12-05T03:04:05.256+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-05T03:04:05.256+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=calango_marketplace_etl, task_id=extract_carts, run_id=scheduled__2026-12-04T03:00:00+00:00, execution_date=20261204T030000, start_date=20261205T030344, end_date=20261205T030405
+[2026-12-05T03:04:05.311+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-05T03:04:05.318+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

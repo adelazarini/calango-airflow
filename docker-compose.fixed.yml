@@ -1,0 +1,6 @@
+# ETAPA 1 (workers fixos em 3). Uso:
+#   docker compose -f docker-compose.yml -f docker-compose.fixed.yml up -d
+services:
+  airflow-worker:
+    deploy:
+      replicas: 3

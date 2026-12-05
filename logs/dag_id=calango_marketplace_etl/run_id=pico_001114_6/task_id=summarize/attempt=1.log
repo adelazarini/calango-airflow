@@ -1,0 +1,21 @@
+[2026-12-05T03:15:38.158+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-05T03:15:38.167+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: calango_marketplace_etl.summarize pico_001114_6 [queued]>
+[2026-12-05T03:15:38.172+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: calango_marketplace_etl.summarize pico_001114_6 [queued]>
+[2026-12-05T03:15:38.172+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-05T03:15:38.176+0000] {taskinstance.py:2890} INFO - Executing <Task(_PythonDecoratedOperator): summarize> on 2026-12-05 03:11:20+00:00
+[2026-12-05T03:15:38.179+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=53) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-12-05T03:15:38.180+0000] {standard_task_runner.py:72} INFO - Started process 54 to run task
+[2026-12-05T03:15:38.180+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'calango_marketplace_etl', 'summarize', 'pico_001114_6', '--job-id', '33', '--raw', '--subdir', 'DAGS_FOLDER/calango_marketplace_etl.py', '--cfg-path', '/tmp/tmpr8ng34fj']
+[2026-12-05T03:15:38.181+0000] {standard_task_runner.py:105} INFO - Job 33: Subtask summarize
+[2026-12-05T03:15:38.203+0000] {task_command.py:467} INFO - Running <TaskInstance: calango_marketplace_etl.summarize pico_001114_6 [running]> on host 75fc29d489c3
+[2026-12-05T03:15:38.247+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='calango_marketplace_etl' AIRFLOW_CTX_TASK_ID='summarize' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T03:11:20+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='pico_001114_6'
+[2026-12-05T03:15:38.247+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-05T03:15:38.249+0000] {logging_mixin.py:190} INFO - Carga concluída: {'users': 10, 'products': 20, 'carts': 7}
+[2026-12-05T03:15:38.249+0000] {python.py:240} INFO - Done. Returned value was: {'users': 10, 'products': 20, 'carts': 7}
+[2026-12-05T03:15:38.260+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-05T03:15:38.260+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=calango_marketplace_etl, task_id=summarize, run_id=pico_001114_6, execution_date=20261205T031120, start_date=20261205T031538, end_date=20261205T031538
+[2026-12-05T03:15:38.273+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-05T03:15:38.280+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-05T03:15:38.281+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
